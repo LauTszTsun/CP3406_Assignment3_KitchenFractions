@@ -57,7 +57,17 @@ fun Practice(lesson: LessonWithQuestions, hints: Boolean, start: () -> Unit, ans
                     Text(q.prompt, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
                     if (hints && q.selected == null) {
                         TextButton(onClick = { hintOpen = !hintOpen }) { Text(if (hintOpen) "Hide hint" else "Show hint") }
-                        if (hintOpen) Text(q.hint)
+                        if (hintOpen) {
+                            Surface(shape = RoundedCornerShape(12.dp),
+                                color = MaterialTheme.colorScheme.primaryContainer) {
+                                Column(Modifier.fillMaxWidth().padding(12.dp),
+                                    verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text("Hint", style = MaterialTheme.typography.labelLarge,
+                                        fontWeight = FontWeight.Bold)
+                                    Text(q.hint)
+                                }
+                            }
+                        }
                     }
                 }
                 if (q.answerUnit != null) {
@@ -82,9 +92,21 @@ fun Practice(lesson: LessonWithQuestions, hints: Boolean, start: () -> Unit, ans
                     }
                 }
                 if (q.selected != null) {
-                    Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
-                        Text(if (q.correct == q.selected) "Correct!" else "Let's work it out", style = MaterialTheme.typography.titleMedium)
-                        Text(q.why)
+                    Surface(Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite },
+                        shape = RoundedCornerShape(16.dp),
+                        color = if (q.correct == q.selected) MaterialTheme.colorScheme.primaryContainer
+                            else MaterialTheme.colorScheme.secondaryContainer) {
+                        Column(Modifier.padding(15.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                            Text(if (q.correct == q.selected) "Correct!" else "Let's work it out",
+                                style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                            Text("Why this works", style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.SemiBold)
+                            Text(q.why)
+                            if (q.correct != q.selected) {
+                                Text("Review the explanation before the next question.",
+                                    style = MaterialTheme.typography.bodySmall)
+                            }
+                        }
                     }
                     Button(onClick = { advance(q.lessonId, q.position) }) {
                         Text(if (q.position == lesson.questions.lastIndex) "See result" else "Next question")

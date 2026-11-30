@@ -51,7 +51,7 @@ class JourneyTest {
     @Test fun bothDishPickersShowOfflinePhotoCredits() {
         available = false
         for (quiz in listOf(false, true)) {
-            if (quiz) see("Practice Quiz").performClick()
+            if (quiz) see("Practice").performClick()
             tap("Photo credits")
             see("Hide photo credits").assertExists()
             ui.onNodeWithText("Ella Olsson", substring = true).assertExists()
@@ -61,7 +61,7 @@ class JourneyTest {
     }
 
     @Test fun wrongAnswerThenTwoCorrectAppearInProgress() {
-        see("Practice Quiz").performClick()
+        see("Practice").performClick()
         tap("Skills practice")
         tap("Show hint")
         see("Four people need two batches. Add the original amount to itself.").assertExists()
@@ -140,16 +140,16 @@ class JourneyTest {
     }
 
     @Test fun quizPickerSwitchesDishAndResumesItsStoredAnswer() {
-        see("Practice Quiz").performClick()
+        see("Practice").performClick()
         tap("Ham macaroni soup")
         see("Check answer")
         ui.onNode(hasSetTextAction()).performTextInput("90")
         tap("Check answer")
         see("Your answer was 90 g.").assertExists()
-        see("Practice Quiz").performClick()
+        see("Practice").performClick()
         tap("Pancakes")
         see("One batch uses 100 g of flour. How much would you use for two batches?").assertExists()
-        see("Practice Quiz").performClick()
+        see("Practice").performClick()
         tap("Ham macaroni soup")
         see("Your answer was 90 g.").assertExists()
         tap("Next question")
@@ -158,7 +158,10 @@ class JourneyTest {
 
     @Test fun beginnerCanReadWorkedExamplesThenFinishTheQuiz() {
         tap("Beginner guide")
+        see("Start with fractions").assertExists()
+        see("½ = ¼ + ¼").assertExists()
         see("Measuring cups and spoons").assertExists()
+        see("1 tbsp = 3 tsp = 15 mL").assertExists()
         tap("Try the beginner quiz")
         tap("2 measures")
         tap("Next question")
@@ -171,9 +174,27 @@ class JourneyTest {
         see("3 of 3 answers correct").assertExists()
     }
 
+    @Test fun practicePickerExplainsThreeStepsOfDifficulty() {
+        see("Practice").performClick()
+        see("Practice time").assertExists()
+        see("LEVEL 1 · MEASURING").assertExists()
+        see("LEVEL 2 · SCALING").assertExists()
+        see("LEVEL 3 · REAL RECIPES").assertExists()
+    }
+
+    @Test fun progressAndSettingsHaveClearSections() {
+        see("Progress").performClick()
+        see("YOUR JOURNEY").assertExists()
+        see("Your first lesson starts here").assertExists()
+        see("Settings").performClick()
+        see("YOUR LEARNING").assertExists()
+        see("Choose your learning style").assertExists()
+        see("Show hint button").assertExists()
+    }
+
     @Test fun japaneseFilterOpensTheSelectedDishQuizOffline() {
         available = false
-        see("Practice Quiz").performClick()
+        see("Practice").performClick()
         tap("Japanese")
         ui.onNodeWithText("Pancakes").assertDoesNotExist()
         tap("Onigiri rice balls")
@@ -186,5 +207,12 @@ class JourneyTest {
         tap("Check answer")
         tap("See result")
         see("3 of 3 correct").assertExists()
+    }
+
+    @Test fun localDishNamesAppearInLibraryAndRecipeDetail() {
+        see("港式炒蛋三文治").assertExists()
+        tap("Scrambled egg sandwich")
+        see("Hong Kong scrambled egg sandwich").assertExists()
+        see("港式炒蛋三文治").assertExists()
     }
 }

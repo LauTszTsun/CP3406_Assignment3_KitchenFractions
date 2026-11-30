@@ -23,7 +23,7 @@ class LaunchTest {
         see("Settings").performClick()
         see("Halve a recipe").performScrollTo().performClick()
         see("Show hint button").performScrollTo().performClick()
-        see("Practice Quiz").performClick()
+        see("Practice").performClick()
         see("Skills practice").performScrollTo().performClick()
         see("Soup for 4 uses 1½ cups of peas. How much do you need for 2?").assertExists()
         ui.onNodeWithText("Show hint").assertDoesNotExist()
