@@ -1,0 +1,22 @@
+{
+  "meals": [
+    {
+      "idMeal": "52854",
+      "strMeal": "Pancakes",
+      "strIngredient1": "Flour",
+      "strIngredient2": "Eggs",
+      "strIngredient3": "Milk",
+      "strIngredient4": "Sunflower Oil",
+      "strIngredient5": "Sugar",
+      "strIngredient6": "Raspberries",
+      "strIngredient7": "Blueberries",
+      "strMeasure1": "100g ",
+      "strMeasure2": "2 large",
+      "strMeasure3": "300ml ",
+      "strMeasure4": "1 tbls",
+      "strMeasure5": "to serve",
+      "strMeasure6": "to serve",
+      "strMeasure7": "to serve"
+    }
+  ]
+}

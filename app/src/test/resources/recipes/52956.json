@@ -1,0 +1,26 @@
+{
+  "meals": [
+    {
+      "idMeal": "52956",
+      "strMeal": "Chicken Congee",
+      "strIngredient1": "Chicken",
+      "strIngredient2": "Salt",
+      "strIngredient3": "Pepper",
+      "strIngredient4": "Ginger Cordial",
+      "strIngredient5": "Ginger",
+      "strIngredient6": "Spring Onions",
+      "strIngredient7": "Rice",
+      "strIngredient8": "Water",
+      "strIngredient9": "Coriander",
+      "strMeasure1": "8 oz ",
+      "strMeasure2": "pinch",
+      "strMeasure3": "pinch",
+      "strMeasure4": "1 tsp ",
+      "strMeasure5": "1 tsp ",
+      "strMeasure6": "1 tbs",
+      "strMeasure7": "1/2 cup ",
+      "strMeasure8": "8 cups ",
+      "strMeasure9": "2 oz "
+    }
+  ]
+}

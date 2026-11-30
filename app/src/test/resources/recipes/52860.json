@@ -1,0 +1,24 @@
+{
+  "meals": [
+    {
+      "idMeal": "52860",
+      "strMeal": "Chocolate Raspberry Brownies",
+      "strIngredient1": "Dark Chocolate",
+      "strIngredient2": "Milk Chocolate",
+      "strIngredient3": "Salted Butter",
+      "strIngredient4": "Light Brown Soft Sugar",
+      "strIngredient5": "Eggs",
+      "strIngredient6": "Plain Flour",
+      "strIngredient7": "Cocoa",
+      "strIngredient8": "Raspberries",
+      "strMeasure1": "200g",
+      "strMeasure2": "100g ",
+      "strMeasure3": "250g",
+      "strMeasure4": "400g",
+      "strMeasure5": "4 large",
+      "strMeasure6": "140g",
+      "strMeasure7": "50g",
+      "strMeasure8": "200g"
+    }
+  ]
+}

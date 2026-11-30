@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string-array name="photo_macaroni" translatable="false">
+        <item>Soup Macaroni in Hong Kong</item>
+        <item>hamron</item>
+        <item>https://commons.wikimedia.org/wiki/File:Soup_Macaroni_in_Hong_Kong.jpg</item>
+        <item>CC BY-SA 2.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/2.0/</item>
+    </string-array>
+    <string-array name="photo_pizza" translatable="false">
+        <item>PizzaMargherita</item>
+        <item>SIG SG 510</item>
+        <item>https://commons.wikimedia.org/wiki/File:PizzaMargherita.jpg</item>
+        <item>CC0 1.0</item>
+        <item>https://creativecommons.org/publicdomain/zero/1.0/</item>
+    </string-array>
+    <string-array name="photo_congee" translatable="false">
+        <item>Congee</item>
+        <item>Kcdtsg</item>
+        <item>https://commons.wikimedia.org/wiki/File:Congee.JPG</item>
+        <item>Released into the public domain by the photographer</item>
+        <item>https://commons.wikimedia.org/wiki/File:Congee.JPG#Licensing</item>
+    </string-array>
+    <string-array name="photo_brownies" translatable="false">
+        <item>Coconut flour raspberry brownies</item>
+        <item>Ella Olsson</item>
+        <item>https://commons.wikimedia.org/wiki/File:Coconut_flour_raspberry_brownies_(48839663467).jpg</item>
+        <item>CC BY 2.0</item>
+        <item>https://creativecommons.org/licenses/by/2.0/</item>
+    </string-array>
+    <string-array name="photo_pancakes" translatable="false">
+        <item>Crêpes</item>
+        <item>Physolange</item>
+        <item>https://commons.wikimedia.org/wiki/File:Cr%C3%AApes.jpg</item>
+        <item>CC0 1.0</item>
+        <item>https://creativecommons.org/publicdomain/zero/1.0/</item>
+    </string-array>
+</resources>

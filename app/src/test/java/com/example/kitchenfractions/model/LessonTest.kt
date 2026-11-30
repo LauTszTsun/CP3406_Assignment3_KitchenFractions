@@ -1,0 +1,67 @@
+package com.example.kitchenfractions.model
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class LessonTest {
+    @Test fun originalAnswersAndOrder() {
+        val qs = makeLesson(null, 0)
+        assertEquals(Skill.entries, qs.map { it.skill })
+        assertEquals(listOf("1½ cups", "¾ cup", "¾ cup"), qs.map { it.options[it.correct] })
+    }
+    @Test fun halvesAndThirdsStayExact() {
+        assertEquals(Amount.of(3,4), Amount.of(1,2).scale(3,2))
+        assertEquals("1⅞", Amount.of(5,4).scale(3,2).label())
+        assertEquals("6", Amount.of(12,2).label())
+        assertEquals("⅓", Amount.of(2,6).label())
+        assertEquals("1 1/5", Amount.of(6,5).label())
+    }
+    @Test fun allPracticeModesGiveThreeDifferentChoicesAndStayOnTopic() {
+        for (focus in listOf<Skill?>(null) + Skill.entries) {
+            for (round in 0..12) {
+                val qs = makeLesson(focus, round)
+                assertEquals(3, qs.size)
+                assertEquals(3, qs.map { it.prompt }.distinct().size)
+                for (q in qs) {
+                    assertEquals(3, q.options.distinct().size)
+                    assertTrue(q.correct in q.options.indices)
+                    assertTrue(focus == null || q.skill == focus)
+                }
+            }
+        }
+    }
+    @Test fun remoteChallengeUsesActualBatchMeasures() {
+        val r = Recipe("Pancakes", listOf(RecipeMeasure("flour", Amount.of(80), "g"),
+            RecipeMeasure("milk", Amount.of(250), "mL"), RecipeMeasure("sunflower oil", Amount.of(1), "tbsp")))
+        val qs = recipeLesson(r)
+        assertEquals(listOf("160 g","125 mL","1½ tbsp"), qs.map { it.options[it.correct] })
+        assertTrue(qs.all { "batch" in it.prompt && it.options.distinct().size == 3 })
+    }
+    @Test fun allFourRecipeLessonsRotateIngredientsOnReplay() {
+        for (dish in Dish.entries.filter { it.mealId != null }) {
+            val rounds = (0..2).map { recipeLesson(dish.base, it) }
+            assertEquals(3, rounds.map { it.first().prompt }.distinct().size)
+            for (lesson in rounds) {
+                assertEquals(Skill.entries, lesson.map { it.skill })
+                assertTrue(lesson.all { it.dish == dish.base.title && it.options.distinct().size == 3 })
+            }
+        }
+    }
+
+    @Test fun congeeScalesFromHalfACupToThreeQuarters() {
+        val rice = Dish.CONGEE.base.measures.first()
+        assertEquals("¾ cup", rice.label(rice.amount.scale(3, 2)))
+        assertEquals("¼ cup", rice.label(rice.amount.scale(1, 2)))
+        val salt = Dish.PIZZA.base.measures.last()
+        assertEquals("2¼ tsp", salt.label(salt.amount.scale(3, 2)))
+    }
+    @Test fun soupUsesItsDisplayedMeasuresForAllThreeActivities() {
+        val dish = Dish.HAM_MACARONI
+        val tasks = recipeLesson(dish.base)
+        assertEquals(listOf(125, 750, 150), tasks.map { it.correct })
+        assertEquals(listOf("g", "mL", "mL"), tasks.map { it.answerUnit })
+        assertEquals(250, tasks[1].scoopSize)
+        assertEquals(3, tasks[1].correct / tasks[1].scoopSize!!)
+        assertEquals(100, recipeLesson(dish.base, 1)[0].correct)
+    }
+}
