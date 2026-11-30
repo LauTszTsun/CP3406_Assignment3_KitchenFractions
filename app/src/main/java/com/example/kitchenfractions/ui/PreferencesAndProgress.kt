@@ -177,7 +177,7 @@ private fun ProgressTile(label: String, value: String, colour: Color, modifier: 
 }
 
 @Composable
-fun Progress(stats: Stats, practise: () -> Unit) {
+fun Progress(stats: Stats, practise: () -> Unit, practiseSkill: (Skill) -> Unit) {
     LearningPage("Your progress", "YOUR JOURNEY", "Every lesson counts", settingsIcon = false) {
         if (stats.count == 0) {
             Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(20.dp),
@@ -214,6 +214,25 @@ fun Progress(stats: Stats, practise: () -> Unit) {
             Text("$correct of $total answers correct",
                 style = MaterialTheme.typography.bodyMedium,
                 color = Color(0xFF526057))
+            val suggestion = suggestPractice(stats)
+            Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(19.dp),
+                color = Color(0xFFF8E6D5),
+                border = BorderStroke(1.dp, Color(0xFFE5C5B2))) {
+                Column(Modifier.padding(17.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("YOUR NEXT STEP", style = MaterialTheme.typography.labelSmall,
+                        color = Color(0xFF8D513C), fontWeight = FontWeight.Bold)
+                    Text(suggestion.title, style = MaterialTheme.typography.titleLarge,
+                        color = Forest, fontWeight = FontWeight.Bold)
+                    Text(suggestion.description, style = MaterialTheme.typography.bodyMedium,
+                        color = Color(0xFF514E46))
+                    Button(onClick = { practiseSkill(suggestion.skill) },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF39765D))) {
+                        Text("Start this practice")
+                    }
+                }
+            }
             Section("By skill")
             Panel {
                 Skill.entries.forEachIndexed { index, skill ->

@@ -20,8 +20,8 @@ The Gradle daemon selection is recorded in `gradle/gradle-daemon-jvm.properties`
 | Screen | Learner action |
 | --- | --- |
 | Learn | Browse dishes by cuisine, read illustrated recipes, see worked examples and scale ingredient measurements. |
-| Practice | Choose a dish or skill set, answer three questions, reveal hints, review feedback and resume an unfinished lesson. |
-| Progress | See a visual lesson count, overall accuracy, correct answers by skill and the five latest results. A lesson enters these totals after **See result**. |
+| Practice | Choose a dish or skill set, answer three questions, reveal hints, review feedback and resume an unfinished lesson from the highlighted Continue learning card. |
+| Progress | See a visual lesson count, overall accuracy, correct answers by skill and the five latest results. A lesson enters these totals after **See result**. A personalised next-step card suggests an untried or weaker skill and starts a focused three-question lesson without changing Settings. |
 | Settings | Choose mixed practice or a focused skill using clear selection cards. Turn hints on or off and review on-device data information. |
 
 ## Recipe data and offline use
@@ -49,7 +49,7 @@ gradlew.bat :app:assembleDebug
 
 On macOS or Linux, use `./gradlew` in place of `gradlew.bat`. The debug APK builds to `app/build/outputs/apk/debug/app-debug.apk`. The HTML test report builds to `app/build/reports/tests/testDebugUnitTest/index.html`.
 
-The tests cover fraction arithmetic, introductory and dish questions, focused lessons, downloaded quantities, Room persistence and duplicate submissions, failed recipe refreshes, and journeys through the Compose interface. UI and database tests use Robolectric on API 35. The first test run downloads its Android runtime.
+The tests cover fraction arithmetic, introductory and dish questions, focused lessons, downloaded quantities, Room persistence and duplicate submissions, failed recipe refreshes, individual skill recommendations and journeys through the Compose interface. UI and database tests use Robolectric on API 35. The first test run downloads its Android runtime.
 
 The dish display tests also check local-language names and compact recipe-card titles. British and American dishes already have English names, so their cards do not repeat an identical translation.
 

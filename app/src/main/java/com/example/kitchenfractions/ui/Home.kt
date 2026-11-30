@@ -8,6 +8,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -79,6 +80,7 @@ fun DishPicker(practice: Boolean, beginner: () -> Unit, select: (Dish) -> Unit, 
             Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 if (practice) {
+                    if (resumeTitle != null) ResumeLessonCard(resumeTitle, resume)
                     Section("Choose your challenge")
                     Text("Each round has three questions. You will see an explanation after every answer.",
                         style = MaterialTheme.typography.bodyMedium, color = Color(0xFF526057))
@@ -91,11 +93,6 @@ fun DishPicker(practice: Boolean, beginner: () -> Unit, select: (Dish) -> Unit, 
                 } else {
                     BeginnerGuideCard(showGuide) { showGuide = !showGuide }
                     if (showGuide) BeginnerGuide(beginner)
-                }
-                if (practice && resumeTitle != null) {
-                    OutlinedButton(onClick = resume, modifier = Modifier.fillMaxWidth()) {
-                        Text("Continue · $resumeTitle")
-                    }
                 }
                 if (practice) {
                     Text("LEVEL 3 · REAL RECIPES", style = MaterialTheme.typography.labelMedium,
@@ -121,6 +118,33 @@ fun DishPicker(practice: Boolean, beginner: () -> Unit, select: (Dish) -> Unit, 
                 filtered.forEach { dish -> DishCard(dish) { select(dish) } }
                 PhotoCredits()
             }
+        }
+    }
+}
+
+@Composable
+private fun ResumeLessonCard(lessonName: String, onClick: () -> Unit) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth().heightIn(min = 100.dp),
+        shape = RoundedCornerShape(20.dp),
+        border = BorderStroke(1.dp, Color(0xFFE5C5B2)),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFFF8E6D5))) {
+        Row(Modifier.fillMaxWidth().padding(16.dp), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Box(Modifier.size(48.dp).background(Color(0xFFBD6745), CircleShape),
+                contentAlignment = Alignment.Center) {
+                Text("▶", style = MaterialTheme.typography.titleLarge,
+                    color = Color.White)
+            }
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                Text("UNFINISHED LESSON", style = MaterialTheme.typography.labelSmall,
+                    color = Color(0xFF8D513C), fontWeight = FontWeight.Bold)
+                Text("Continue learning", style = MaterialTheme.typography.titleLarge,
+                    color = Color(0xFF15372B), fontWeight = FontWeight.Bold)
+                Text(lessonName, style = MaterialTheme.typography.bodyMedium,
+                    color = Color(0xFF514E46))
+            }
+            Text("›", style = MaterialTheme.typography.headlineLarge,
+                color = Color(0xFFA85B3F))
         }
     }
 }

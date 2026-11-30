@@ -110,13 +110,13 @@ fun KitchenApp(vm: KitchenViewModel) {
             launchSingleTop = true
         }
     }
-    fun openQuiz(dish: Dish?, beginner: Boolean = false) {
+    fun openQuiz(dish: Dish?, beginner: Boolean = false, focusOverride: Skill? = null) {
         if (opening) return
         opening = true
         val origin = nav.currentBackStackEntry
         scope.launch(Dispatchers.Main.immediate) {
             try {
-                val id = vm.start(dish?.let { s.savedRecipes[it] ?: it.base }, beginner)
+                val id = vm.start(dish?.let { s.savedRecipes[it] ?: it.base }, beginner, focusOverride)
                 if (nav.currentBackStackEntry == origin) {
                     go(Tab.PRACTICE)
                     nav.navigate("quiz/$id")
@@ -162,7 +162,10 @@ fun KitchenApp(vm: KitchenViewModel) {
                     answer = vm::answer, advance = vm::advance, progress = { go(Tab.PROGRESS) },
                     chooseRecipe = { go(Tab.PRACTICE) })
             }
-            composable(Tab.PROGRESS.name) { Progress(s.stats) { go(Tab.PRACTICE) } }
+            composable(Tab.PROGRESS.name) {
+                Progress(s.stats, practise = { go(Tab.PRACTICE) },
+                    practiseSkill = { openQuiz(null, focusOverride = it) })
+            }
             composable(Tab.SETTINGS.name) { Settings(s.prefs, vm::focus, vm::hints) }
         }
     }

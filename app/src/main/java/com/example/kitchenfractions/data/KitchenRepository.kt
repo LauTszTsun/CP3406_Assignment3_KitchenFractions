@@ -26,9 +26,14 @@ class KitchenRepository(private val db: KitchenDb, private val service: RecipeSe
         dao.cache(RecipeCache(id = dish.cacheId, payload = json))
     }
 
-    suspend fun start(recipe: Recipe? = null, beginner: Boolean = false) = db.withTransaction {
+    suspend fun start(recipe: Recipe? = null, beginner: Boolean = false,
+                      focusOverride: Skill? = null) = db.withTransaction {
         val prefs = dao.currentPreferences() ?: Preferences()
-        val focus = if (beginner) Skill.BASICS else Skill.entries.find { it.name == prefs.focus }
+        val focus = when {
+            beginner -> Skill.BASICS
+            focusOverride != null -> focusOverride
+            else -> Skill.entries.find { it.name == prefs.focus }
+        }
         val label = if (recipe == null) focus?.title ?: "Mixed practice" else "${recipe.title} challenge"
         dao.pending(label)?.let { return@withTransaction it }
         val questions = if (recipe == null) makeLesson(focus, dao.finishedCount())

@@ -30,7 +30,8 @@ class KitchenViewModel(private val repo: KitchenRepository) : ViewModel() {
             catch (_: Exception) { mutableDownload.update { it + (dish to Download.FAILED) } }
         }
     }
-    suspend fun start(recipe: Recipe? = null, beginner: Boolean = false): Long = repo.start(recipe, beginner)
+    suspend fun start(recipe: Recipe? = null, beginner: Boolean = false,
+                      focusOverride: Skill? = null): Long = repo.start(recipe, beginner, focusOverride)
     fun lesson(id: Long) = repo.lesson(id)
     fun answer(id: Long, pos: Int, option: Int) { viewModelScope.launch { repo.answer(id, pos, option) } }
     fun advance(id: Long, pos: Int) { viewModelScope.launch { repo.advance(id, pos) } }

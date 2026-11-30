@@ -48,6 +48,15 @@ class JourneyTest {
         see(text).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
     }
 
+    @Test fun unfinishedQuizHasEasyToFindContinueCard() {
+        see("Practice").performClick()
+        tap("Beginner quiz")
+        see("Practice").performClick()
+        see("UNFINISHED LESSON").assertExists()
+        tap("Continue learning")
+        see("Show hint").assertExists()
+    }
+
     @Test fun bothDishPickersShowOfflinePhotoCredits() {
         available = false
         for (quiz in listOf(false, true)) {
@@ -75,6 +84,9 @@ class JourneyTest {
         see("2 of 3 correct").assertExists()
         tap("View progress")
         see("2 of 3 answers correct").assertExists()
+        see("YOUR NEXT STEP").assertExists()
+        tap("Start this practice")
+        see("Show hint").assertExists()
     }
 
     @Test fun failedDownloadLeavesChosenDishPlayable() {

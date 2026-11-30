@@ -64,6 +64,12 @@ class RepositoryTest {
         assertFalse(repo.preferences.first().hints)
         assertTrue(repo.latest.first()!!.questions.all { it.skill == "HALVE" })
     }
+    @Test fun recommendedPracticeOverridesFocusForOneRoundOnly() = runBlocking {
+        repo.setFocus(Skill.DOUBLE)
+        val id = repo.start(focusOverride = Skill.HALVE)
+        assertEquals("DOUBLE", repo.preferences.first().focus)
+        assertTrue(repo.lesson(id).first()!!.questions.all { it.skill == "HALVE" })
+    }
     @Test fun malformedRefreshKeepsUsableOfflineRecipe() = runBlocking {
         repo.refreshRecipe(Dish.PANCAKES)
         val first = repo.savedRecipes.first()[Dish.PANCAKES]!!
