@@ -35,4 +35,109 @@
         <item>CC0 1.0</item>
         <item>https://creativecommons.org/publicdomain/zero/1.0/</item>
     </string-array>
+    <string-array name="photo_egg_sandwich" translatable="false">
+        <item>Hong Kong style Scrambled egg sandwich</item>
+        <item>Zheng Zhou</item>
+        <item>https://commons.wikimedia.org/wiki/File:Hong_Kong_style_Scrambled_egg_sandwich.jpeg</item>
+        <item>CC BY-SA 4.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/4.0/</item>
+    </string-array>
+    <string-array name="photo_milk_toast" translatable="false">
+        <item>Condensed milk toast</item>
+        <item>Gideon Tsang</item>
+        <item>https://commons.wikimedia.org/wiki/File:Condensed_milk_toast.jpg</item>
+        <item>CC BY-SA 2.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/2.0/</item>
+    </string-array>
+    <string-array name="photo_mango_pudding" translatable="false">
+        <item>Mango pudding by Ioan Sameli in Hong Kong</item>
+        <item>Ioan Sameli</item>
+        <item>https://commons.wikimedia.org/wiki/File:Mango_pudding_by_Ioan_Sameli_in_Hong_Kong.jpg</item>
+        <item>CC BY-SA 2.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/2.0/</item>
+    </string-array>
+    <string-array name="photo_tomato_egg" translatable="false">
+        <item>Tomato and eggs</item>
+        <item>Godofnanjing</item>
+        <item>https://commons.wikimedia.org/wiki/File:Tomato_and_eggs.JPG</item>
+        <item>CC BY-SA 3.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/3.0/</item>
+    </string-array>
+    <string-array name="photo_steamed_egg" translatable="false">
+        <item>ChineseSteamedEgg</item>
+        <item>Tam3415</item>
+        <item>https://commons.wikimedia.org/wiki/File:ChineseSteamedEgg.jpg</item>
+        <item>CC BY-SA 2.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/2.0/</item>
+    </string-array>
+    <string-array name="photo_onigiri" translatable="false">
+        <item>Onigiri 001</item>
+        <item>Ocdp</item>
+        <item>https://commons.wikimedia.org/wiki/File:Onigiri_001.jpg</item>
+        <item>CC0 1.0</item>
+        <item>https://creativecommons.org/publicdomain/zero/1.0/</item>
+    </string-array>
+    <string-array name="photo_miso_soup" translatable="false">
+        <item>Miso soup overhead</item>
+        <item>Douglas Perkins</item>
+        <item>https://commons.wikimedia.org/wiki/File:Miso_soup_overhead.jpg</item>
+        <item>CC0 1.0</item>
+        <item>https://creativecommons.org/publicdomain/zero/1.0/</item>
+    </string-array>
+    <string-array name="photo_cucumber_salad" translatable="false">
+        <item>Oi Muchim 오이무침1</item>
+        <item>Valenzuela400</item>
+        <item>https://commons.wikimedia.org/wiki/File:Oi_Muchim_%EC%98%A4%EC%9D%B4%EB%AC%B4%EC%B9%A81.jpg</item>
+        <item>CC BY-SA 4.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/4.0/</item>
+    </string-array>
+    <string-array name="photo_kimchi_rice" translatable="false">
+        <item>Kimchi-bokkeumbap, Kimchi Fried Rice</item>
+        <item>Korea.net / Korean Culture and Information Service</item>
+        <item>https://commons.wikimedia.org/wiki/File:Kimchi-bokkeumbap%2C_Kimchi_Fried_Rice.jpg</item>
+        <item>CC BY-SA 2.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/2.0/</item>
+    </string-array>
+    <string-array name="photo_bruschetta" translatable="false">
+        <item>Bruschetta with tomato and basil dishes</item>
+        <item>CNEcija12345</item>
+        <item>https://commons.wikimedia.org/wiki/File:Bruschetta_with_tomato_and_basil_dishes.jpg</item>
+        <item>CC BY-SA 4.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/4.0/</item>
+    </string-array>
+    <string-array name="photo_garlic_spaghetti" translatable="false">
+        <item>Spaghetti aglio e olio</item>
+        <item>10Rosso</item>
+        <item>https://commons.wikimedia.org/wiki/File:Spaghetti_aglio_e_olio.jpg</item>
+        <item>CC BY 2.0</item>
+        <item>https://creativecommons.org/licenses/by/2.0/</item>
+    </string-array>
+    <string-array name="photo_grilled_cheese" translatable="false">
+        <item>Grilled cheese sandwich</item>
+        <item>Maggie Hoffman</item>
+        <item>https://commons.wikimedia.org/wiki/File:Grilled_cheese_sandwich.jpg</item>
+        <item>CC BY 2.0</item>
+        <item>https://creativecommons.org/licenses/by/2.0/</item>
+    </string-array>
+    <string-array name="photo_mac_cheese" translatable="false">
+        <item>Macaroni and cheese</item>
+        <item>Linuxerist</item>
+        <item>https://commons.wikimedia.org/wiki/File:Macaroni_and_cheese.jpg</item>
+        <item>CC BY-SA 2.5 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/2.5/</item>
+    </string-array>
+    <string-array name="photo_beans_toast" translatable="false">
+        <item>Baked Beans On Toast</item>
+        <item>Rahul Nadgauda</item>
+        <item>https://commons.wikimedia.org/wiki/File:Baked_Beans_On_Toast.jpg</item>
+        <item>CC BY-SA 4.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/4.0/</item>
+    </string-array>
+    <string-array name="photo_jacket_potato" translatable="false">
+        <item>2008-01-08BakedPotatoes01</item>
+        <item>Wildfeuer</item>
+        <item>https://commons.wikimedia.org/wiki/File:2008-01-08BakedPotatoes01.jpg</item>
+        <item>CC BY-SA 3.0 · original and app version</item>
+        <item>https://creativecommons.org/licenses/by-sa/3.0/</item>
+    </string-array>
 </resources>

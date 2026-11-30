@@ -56,5 +56,6 @@ val Dish.guide: CookingGuide get() = when (this) {
             "Pour in just enough batter to coat the base as you tilt the pan. Cook for about 1 minute per side, turning when the edge lifts and the underside is golden.",
             "Repeat with the remaining batter. Serve warm with fruit or a little sugar if desired."),
         listOf(ingredient("large eggs",2,"eggs")), "Allow a little extra oil for the pan. Fruit, sugar and a pinch of salt are optional.")
+    else -> requireNotNull(world).guide
 }
 

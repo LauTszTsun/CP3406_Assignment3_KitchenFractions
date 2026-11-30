@@ -23,6 +23,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.example.kitchenfractions.ui.*
 import com.example.kitchenfractions.model.Dish
+import com.example.kitchenfractions.model.Skill
 
 class MainActivity : ComponentActivity() {
     private val vm by viewModels<KitchenViewModel> {
@@ -65,13 +66,13 @@ fun KitchenApp(vm: KitchenViewModel) {
             launchSingleTop = true
         }
     }
-    fun openQuiz(dish: Dish?) {
+    fun openQuiz(dish: Dish?, beginner: Boolean = false) {
         if (opening) return
         opening = true
         val origin = nav.currentBackStackEntry
         scope.launch(Dispatchers.Main.immediate) {
             try {
-                val id = vm.start(dish?.let { s.savedRecipes[it] ?: it.base })
+                val id = vm.start(dish?.let { s.savedRecipes[it] ?: it.base }, beginner)
                 if (nav.currentBackStackEntry == origin) {
                     go(Tab.PRACTICE)
                     nav.navigate("quiz/$id")
@@ -95,7 +96,7 @@ fun KitchenApp(vm: KitchenViewModel) {
     }) { padding ->
         NavHost(nav, Tab.HOME.name, Modifier.fillMaxSize().padding(padding)) {
             composable(Tab.HOME.name) {
-                DishPicker(practice = false, select = { nav.navigate("recipe/${it.name}") })
+                DishPicker(practice = false, beginner = { openQuiz(null, true) }, select = { nav.navigate("recipe/${it.name}") })
             }
             composable("recipe/{dish}") { page ->
                 val dish = Dish.valueOf(requireNotNull(page.arguments?.getString("dish")))
@@ -104,7 +105,7 @@ fun KitchenApp(vm: KitchenViewModel) {
             }
             composable(Tab.PRACTICE.name) {
                 val pending = s.lesson?.lesson?.takeIf { it.completedAt == null }
-                DishPicker(practice = true, select = { openQuiz(it) }, mixed = { openQuiz(null) },
+                DishPicker(practice = true, beginner = { openQuiz(null, true) }, select = { openQuiz(it) }, mixed = { openQuiz(null) },
                     resumeTitle = pending?.name, resume = { pending?.let { nav.navigate("quiz/${it.id}") } })
             }
             composable("quiz/{id}", arguments = listOf(navArgument("id") { type = NavType.LongType })) { page ->
@@ -112,7 +113,10 @@ fun KitchenApp(vm: KitchenViewModel) {
                 val lesson by remember(id) { vm.lesson(id) }.collectAsStateWithLifecycle(initialValue = null)
                 val current = lesson
                 if (current == null) CircularProgressIndicator() else Practice(current, s.prefs.hints,
-                    start = { openQuiz(Dish.entries.firstOrNull { it.challengeName == current.lesson.name }) },
+                    start = {
+                        val dish = Dish.entries.firstOrNull { it.challengeName == current.lesson.name }
+                        openQuiz(dish, beginner = current.lesson.name == Skill.BASICS.title)
+                    },
                     answer = vm::answer, advance = vm::advance, progress = { go(Tab.PROGRESS) },
                     chooseRecipe = { go(Tab.PRACTICE) })
             }

@@ -55,7 +55,7 @@ class JourneyTest {
             tap("Photo credits")
             see("Hide photo credits").assertExists()
             ui.onNodeWithText("Ella Olsson", substring = true).assertExists()
-            ui.onNodeWithText("CC BY-SA 2.0", substring = true).assertExists()
+            ui.onAllNodesWithText("CC BY-SA 2.0", substring = true).onFirst().assertExists()
             tap("Hide photo credits")
         }
     }
@@ -154,5 +154,37 @@ class JourneyTest {
         see("Your answer was 90 g.").assertExists()
         tap("Next question")
         see("Pour 250 mL").assertExists()
+    }
+
+    @Test fun beginnerCanReadWorkedExamplesThenFinishTheQuiz() {
+        tap("Beginner guide")
+        see("Measuring cups and spoons").assertExists()
+        tap("Try the beginner quiz")
+        tap("2 measures")
+        tap("Next question")
+        tap("3 teaspoons")
+        tap("Next question")
+        tap("40 g")
+        tap("See result")
+        see("3 of 3 correct").assertExists()
+        tap("View progress")
+        see("3 of 3 answers correct").assertExists()
+    }
+
+    @Test fun japaneseFilterOpensTheSelectedDishQuizOffline() {
+        available = false
+        see("Practice Quiz").performClick()
+        tap("Japanese")
+        ui.onNodeWithText("Pancakes").assertDoesNotExist()
+        tap("Onigiri rice balls")
+        tap("3 cups")
+        tap("Next question")
+        tap("½ sheet")
+        tap("Next question")
+        see("Check answer")
+        ui.onNode(hasSetTextAction()).performTextInput("6")
+        tap("Check answer")
+        tap("See result")
+        see("3 of 3 correct").assertExists()
     }
 }

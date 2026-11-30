@@ -33,7 +33,13 @@ data class Amount private constructor(val top: Int, val bottom: Int) {
 enum class Skill(val title: String, val from: Int, val to: Int, val hint: String) {
     DOUBLE("Double a recipe", 2, 4, "Four people need two batches. Add the original amount to itself."),
     HALVE("Halve a recipe", 4, 2, "Two people need half as much as four. Split the original amount into two equal parts."),
-    SCALE("Scale from 2 to 3", 2, 3, "Find the amount for one person first. Then multiply that amount by three.")
+    SCALE("Scale from 2 to 3", 2, 3, "Find the amount for one person first. Then multiply that amount by three."),
+    BASICS("Beginner quiz", 1, 1, "Use the worked examples in the beginner guide."),
+    APPLY("Kitchen problems", 1, 1, "Identify what you have and what you need to find.");
+
+    companion object {
+        val scaling = listOf(DOUBLE, HALVE, SCALE)
+    }
 }
 
 data class Question(
@@ -74,6 +80,7 @@ private fun kitchenQuestion(skill: Skill, item: Ingredient, slot: Int): Question
         Skill.DOUBLE -> "Two batches use ${base.label()} + ${base.label()} = ${cups(result)}."
         Skill.HALVE -> "Divide ${cups(base)} into two equal portions. Each portion is ${cups(result)}."
         Skill.SCALE -> "One person needs ${cups(base.scale(1, 2))}. Three people need ${cups(result)}."
+        Skill.BASICS, Skill.APPLY -> error("This activity requires a scaling skill")
     }
     return Question(skill, item.dish,
         "${item.dish} for ${skill.from} people uses ${cups(base)} of ${item.food}. How much do you need for ${skill.to}?",
@@ -81,7 +88,12 @@ private fun kitchenQuestion(skill: Skill, item: Ingredient, slot: Int): Question
 }
 
 fun makeLesson(focus: Skill?, round: Int): List<Question> {
-    val skills = focus?.let { listOf(it, it, it) } ?: Skill.entries
+    if (focus == Skill.BASICS) return beginnerQuestions(round)
+    if (focus == Skill.APPLY) return List(3) { i ->
+        val dish = WorldDish.entries[(round + i) % WorldDish.entries.size]
+        dish.problem.question(Skill.APPLY, dish.recipe.title, round + i)
+    }
+    val skills = focus?.let { listOf(it, it, it) } ?: Skill.scaling
     return skills.mapIndexed { i, skill ->
         if (round == 0 && (focus == null || i == 0)) originals.first { it.skill == skill }
         else kitchenQuestion(skill, ingredients[(round + i * 2) % ingredients.size], (i + round) % 3)
@@ -93,7 +105,15 @@ data class RecipeMeasure(val ingredient: String, val amount: Amount, val unit: S
     fun label(quantity: Amount = amount): String {
         val suffix = when {
             unit == "cup" && quantity.top > quantity.bottom -> "cups"
-            unit == "eggs" && quantity == Amount.of(1) -> "egg"
+            unit in listOf("sheet", "sheets") -> if (quantity.top <= quantity.bottom) "sheet" else "sheets"
+            unit in listOf("clove", "cloves") -> if (quantity.top <= quantity.bottom) "clove" else "cloves"
+            quantity.top <= quantity.bottom -> when (unit) {
+                "eggs" -> "egg"
+                "slices" -> "slice"
+                "potatoes" -> "potato"
+                "leaves" -> "leaf"
+                else -> unit
+            }
             else -> unit
         }
         return "${quantity.label()} $suffix"
@@ -104,7 +124,11 @@ data class Recipe(val title: String, val measures: List<RecipeMeasure>)
 fun recipeLesson(recipe: Recipe, round: Int = 0): List<Question> {
     if (recipe.title == Dish.HAM_MACARONI.base.title) return soupLesson(recipe, round)
     require(recipe.measures.size >= 3)
-    return Skill.entries.mapIndexed { i, skill ->
+    val dish = WorldDish.entries.firstOrNull { it.recipe.title == recipe.title }
+    return Skill.scaling.mapIndexed { i, skill ->
+        if (i == 2 && dish != null) {
+            return@mapIndexed dish.problem.question(Skill.APPLY, recipe.title, round + i)
+        }
         val item = recipe.measures[(i + round) % recipe.measures.size]
         val base = item.amount
         val slot = (i + round + 1) % 3
